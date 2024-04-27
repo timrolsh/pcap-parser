@@ -19,10 +19,14 @@ LOGS_DAYS_TO_KEEP=n
 #USE_TRADE_COND_FOR_AUCTION_SIM=true
 #WAIT_FOR_NEXT_TRADE=true
 
-BACKTEST_SOURCE=TextTickReader
+#BACKTEST_SOURCE=TextTickReader
 #TEXT_TICK_FIELD_SEPARATOR=\t
-TEXT_TICK_COMPRESSED=true
-TEXT_TICK_DIRECTORY=text_tick_data/
+#TEXT_TICK_COMPRESSED=true
+#TEXT_TICK_DIRECTORY=text_tick_data/
 #TEXT_TICK_FEED_CONFIG_FILE=./text_tick_feed_config.csv
-TEXT_TICK_FEED_CONFIG_FILE=./preferred_feeds.csv
+#TEXT_TICK_FEED_CONFIG_FILE=./preferred_feeds.csv
 
+BACKTEST_SOURCE=OneTick
+ONE_TICK_CONFIG_DIR=/home/vagrant/oneTickClient/OMD/client_data/config/one_tick_config.txt
+ONE_TICK_TABLE_NAME=IEX
+ONE_TICK_TICK_TYPES=T,PRL

@@ -39,8 +39,6 @@ Vagrant.configure("2") do |config|
   config.vm.provision "shell", inline: "tar -xzf /vagrant/strategy_studio_ubuntu20_gcc940_sdk.3.4.0.0.tar.gz -C /home/vagrant/ss/sdk", privileged: false
   config.vm.provision "shell", inline: "cp /vagrant/license.txt /home/vagrant/ss/bt/.", privileged: false
   config.vm.provision "shell", inline: "cp /vagrant/backup_files/backtester_config.txt /home/vagrant/ss/bt/.", privileged: false
-  config.vm.provision "file", source: "backup_files/preferred_feeds.csv", destination: "/home/vagrant/ss/bt/preferred_feeds.csv"
-  config.vm.provision "file", source: "backup_files/cmd_config.txt", destination: "/home/vagrant/ss/bt/utilities/cmd_config.txt"
   config.vm.provision "shell", inline: "cp -R /vagrant/db /home/vagrant/ss/bt/.", privileged: false
 
   
@@ -49,10 +47,6 @@ Vagrant.configure("2") do |config|
 #  config.vm.provision "shell", inline: "python3 -m pip install pytz", privileged: false
 #  config.vm.provision "shell", inline: "pypy3 -m ensurepip", privileged: false
 #  config.vm.provision "shell", inline: "pypy3 -m pip install pytz", privileged: false 
-  config.vm.provision "shell", inline: "if [ -e /home/vagrant/ss/bt/text_tick_data ]; then unlink /home/vagrant/ss/bt/text_tick_data; fi", privileged: false 
-  config.vm.provision "shell", inline: "ln -s /vagrant/iexdownloaderparser/data/text_tick_data /home/vagrant/ss/bt/text_tick_data", privileged: false
-
-
 
   #TODO:
   #sudo apt -y install net-tools
@@ -70,6 +64,9 @@ Vagrant.configure("2") do |config|
   #cp /vagrant/backup_files/backtester_config.txt /vagrant/ss/bt/.
   #cp -R /vagrant/db /vagrant/ss/bt/.
 
+  config.vm.provision "shell", inline: "mkdir -p /home/vagrant/oneTickClient", privileged: false
+  config.vm.provision "shell", inline: "cp -r /vagrant/OMD /home/vagrant/oneTickClient/.", privileged: false
+  config.vm.provision "shell", inline: "tar -zxvf /vagrant/one_market_data_client_64_gcc4.8_Linux_x86_64.tar.gz -C /home/vagrant/oneTickClient/OMD", privileged: false
  
 
 end
