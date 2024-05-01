@@ -22,7 +22,7 @@ one_market_data_client_64_gcc4.8_Linux_x86_64.tar.gz
 
 ### Connection to OneTick DB
 
-Enter the IP address and the port number of the OneTick Server in `./OMD/client_data/config/one_tick_config.txt`. By default we use `localhost` for the IP address and `40001` for the port.
+Enter the IP address and the port number of the OneTick Server in `OMD/client_data/config/one_tick_config.txt`. By default we use `localhost` for the IP address and `40001` for the port.
 
 To test connection to the DB, edit the `OMD/queries/test.py` to include the correct date and symbol. Run `python3 OMD/queries/test.py`
 
