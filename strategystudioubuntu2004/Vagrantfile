@@ -39,6 +39,7 @@ Vagrant.configure("2") do |config|
   config.vm.provision "shell", inline: "tar -xzf /vagrant/strategy_studio_ubuntu20_gcc940_sdk.3.4.0.0.tar.gz -C /home/vagrant/ss/sdk", privileged: false
   config.vm.provision "shell", inline: "cp /vagrant/license.txt /home/vagrant/ss/bt/.", privileged: false
   config.vm.provision "shell", inline: "cp /vagrant/backup_files/backtester_config.txt /home/vagrant/ss/bt/.", privileged: false
+  config.vm.provision "shell", inline: "cp /vagrant/backup_files/cmd_config.txt /home/vagrant/ss/bt/utilities/.", privileged: false
   config.vm.provision "shell", inline: "cp -R /vagrant/db /home/vagrant/ss/bt/.", privileged: false
 
   
